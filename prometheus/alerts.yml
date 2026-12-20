@@ -1,0 +1,11 @@
+groups:
+  - name: ml-model-quality
+    rules:
+      - alert: ModelF1TooLow
+        expr: ml_model_f1 < 0.70
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Model F1 is below the configured threshold"
+          description: "Current F1 is {{ $value | printf \"%.3f\" }}; threshold is 0.70."
